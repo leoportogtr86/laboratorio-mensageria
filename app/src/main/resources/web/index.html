@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Laboratório local de mensageria em Java, com outbox, ACK, retry e DLQ.">
+  <link rel="stylesheet" href="./style.css">
+  <title>Laboratório de Mensageria</title>
+</head>
+<body>
+  <header class="top"><strong>Laboratório de Mensageria</strong><span>Java · local</span></header>
+  <main>
+    <h1>Siga a mensagem.</h1>
+    <p class="intro">Acompanhe, passo a passo, como um pedido percorre a outbox, o broker e chega ao estoque e aos avisos.</p>
+    <section class="caixa controles" aria-label="Controles do experimento">
+      <div class="barra">
+        <label for="cenario">Cenário</label><select id="cenario" aria-describedby="dica"></select>
+        <button id="criar" class="primario" disabled>Criar pedido</button>
+        <button id="avancar" disabled>Próximo passo</button>
+        <button class="link" id="reiniciar" disabled>Reiniciar</button>
+      </div>
+      <p id="dica"></p>
+    </section>
+    <section class="caixa fluxo" aria-label="Caminho da mensagem">
+      <div data-etapa="pedidos">Pedidos</div>
+      <svg aria-hidden="true" viewBox="0 0 48 20"><path d="M2 10h43m-8-7 8 7-8 7"/></svg>
+      <div data-etapa="outbox">Outbox</div>
+      <svg aria-hidden="true" viewBox="0 0 48 20"><path d="M2 10h43m-8-7 8 7-8 7"/></svg>
+      <div data-etapa="broker">Broker</div>
+      <svg aria-hidden="true" viewBox="0 0 48 20"><path d="M2 10h43m-8-7 8 7-8 7"/></svg>
+      <div data-etapa="consumidores">Estoque e Avisos</div>
+    </section>
+    <div class="linha-status">
+      <p id="status" role="status"></p>
+      <button id="reprocessar" hidden disabled>Corrigir falha e reenviar da DLQ</button>
+      <a class="atalho" href="#estado-titulo">Ver filas e evento</a>
+    </div>
+    <div class="painel">
+      <section class="caixa trilha" aria-labelledby="trilha-titulo">
+        <h2 id="trilha-titulo">Timeline da mensagem</h2>
+        <p>Selecione uma linha para inspecionar o evento e seguir seu <code>correlationId</code>.</p>
+        <label class="filtro" for="filtro">Pedido <select id="filtro"><option value="">Todos</option></select></label>
+        <table>
+          <thead><tr><th scope="col">#</th><th scope="col">Passo</th><th scope="col">Evento</th><th scope="col">Detalhe</th></tr></thead>
+          <tbody id="timeline"></tbody>
+        </table>
+        <p id="vazio">Crie um pedido e use <strong>Próximo passo</strong> para acompanhar a primeira entrega.</p>
+      </section>
+      <aside class="caixa estado" aria-labelledby="estado-titulo">
+        <h2 id="estado-titulo" tabindex="-1">Estado do laboratório</h2>
+        <p>Contadores do banco e das filas simuladas.</p>
+        <dl id="metricas"></dl>
+        <div class="inspecao">
+          <h3>Mensagem do evento</h3>
+          <p id="selecionado">Nenhum evento selecionado.</p>
+          <pre id="payload">—</pre>
+        </div>
+        <div class="inspecao">
+          <h3>Filas e outbox</h3>
+          <ul id="pendencias"></ul>
+        </div>
+      </aside>
+    </div>
+    <footer>Um ambiente de estudo. Sem serviços externos, persistência ou dados reais.</footer>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

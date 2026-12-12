@@ -1,0 +1,5 @@
+package lab.simulador;
+
+public enum Cenario {
+    NORMAL, TRANSITORIA, PERMANENTE, ACK_PERDIDO, RELAY_DUPLICADO, SEM_OUTBOX, BROKER_INDISPONIVEL
+}
